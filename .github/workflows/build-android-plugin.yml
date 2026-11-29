@@ -40,12 +40,12 @@ jobs:
 
       - name: Commit generated AAR
         run: |
-          if git diff --quiet -- addons/marble_android/bin/MarbleStudioAndroid-release.aar; then
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f addons/marble_android/bin/MarbleStudioAndroid-release.aar
+          if git diff --cached --quiet; then
             echo "AAR unchanged."
           else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add addons/marble_android/bin/MarbleStudioAndroid-release.aar
             git commit -m "Build Marble Studio Android plugin AAR"
             git push
           fi
