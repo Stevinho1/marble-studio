@@ -47,6 +47,7 @@ jobs:
             echo "AAR unchanged."
           else
             git commit -m "Build Marble Studio Android plugin AAR"
+            git pull --rebase origin main
             git push
           fi
 
